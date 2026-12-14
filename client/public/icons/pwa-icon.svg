@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <linearGradient id="royalBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2B72D6"/>
+      <stop offset="100%" stop-color="#102C66"/>
+    </linearGradient>
+    <linearGradient id="goldTrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE259"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Shield Backdrop -->
+  <rect width="256" height="256" rx="44" fill="#091836"/>
+  <rect x="14" y="14" width="228" height="228" rx="34" fill="url(#royalBg)" stroke="url(#goldTrim)" stroke-width="10"/>
+  <!-- Royal Gold Crown -->
+  <path d="M74 74 L84 42 L106 58 L128 32 L150 58 L172 42 L182 74 Z" fill="url(#goldTrim)" stroke="#261200" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="74" y="74" width="108" height="14" rx="5" fill="#F59E0B" stroke="#261200" stroke-width="5"/>
+  <!-- Glossy White Dice Pair -->
+  <rect x="58" y="102" width="58" height="58" rx="12" transform="rotate(-10 87 131)" fill="#FFFFFF" stroke="#091836" stroke-width="6"/>
+  <circle cx="74" cy="118" r="5.5" fill="#091836"/>
+  <circle cx="100" cy="144" r="5.5" fill="#091836"/>
+  <rect x="136" y="104" width="58" height="58" rx="12" transform="rotate(10 165 133)" fill="#FFE259" stroke="#261200" stroke-width="6"/>
+  <circle cx="152" cy="120" r="5.5" fill="#261200"/>
+  <circle cx="165" cy="133" r="5.5" fill="#261200"/>
+  <circle cx="178" cy="146" r="5.5" fill="#261200"/>
+  <!-- Banner -->
+  <rect x="34" y="176" width="188" height="38" rx="10" fill="#0E2B61" stroke="url(#goldTrim)" stroke-width="4"/>
+  <text x="128" y="202" text-anchor="middle" font-family="Impact,Arial Black,sans-serif" font-weight="900" font-size="24" letter-spacing="2" fill="#FFE259">MONOPOLY</text>
+</svg>

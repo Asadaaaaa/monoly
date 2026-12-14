@@ -1,0 +1,20 @@
+{
+  "name": "monopoly-3d-monorepo",
+  "version": "1.14.1",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "build": "npm run build --workspace=client",
+    "test": "npm run test --workspace=shared && npm run test --workspace=server",
+    "db:init": "npm run db:init --workspace=server",
+    "version:bump": "node scripts/bump-version.mjs"
+  }
+}

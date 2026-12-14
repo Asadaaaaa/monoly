@@ -1,0 +1,479 @@
+@import "tailwindcss";
+
+:root {
+  --cr-navy-deep: #091B3F;
+  --cr-navy-mid: #15428F;
+  --cr-navy-bright: #2B72D6;
+  --cr-gold-top: #FFE259;
+  --cr-gold-bottom: #F48C06;
+  --cr-border: #08152E;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #091B3F;
+  color: #FFFFFF;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: "Nunito", ui-rounded, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Clash Royale Royal Arena Surface */
+.game-surface {
+  background-color: #0A204A;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 14px, transparent 14px 28px),
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.025) 0 14px, transparent 14px 28px),
+    radial-gradient(circle at 50% 34%, #2B72D6 0%, #15428F 52%, #0A204A 100%);
+  color: #FFFFFF;
+}
+
+/* Display Font & Outlined Arcade Typography */
+.font-game {
+  font-family: "Lilita One", Impact, "Arial Black", sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.cr-stroke {
+  -webkit-text-stroke: 3.5px #09152E;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #061024;
+}
+
+.cr-stroke-sm {
+  -webkit-text-stroke: 2.2px #09152E;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #061024;
+}
+
+.cr-stroke-gold {
+  -webkit-text-stroke: 3.5px #4A1F00;
+  paint-order: stroke fill;
+  text-shadow: 0 3px 0 #4A1F00;
+}
+
+/* Arena Spotlight Glow behind center 3D Board */
+.cr-arena-glow {
+  background: radial-gradient(
+    ellipse at 50% 52%,
+    rgba(255, 214, 74, 0.34) 0%,
+    rgba(86, 186, 255, 0.32) 38%,
+    rgba(21, 66, 143, 0) 72%
+  );
+}
+
+@layer components {
+  /* Framed Clash Royale Panels */
+  .cr-panel,
+.game-card {
+  background: linear-gradient(180deg, #1E4484 0%, #143063 100%);
+  color: #FFFFFF;
+  border: 3px solid #08152E;
+  border-radius: 20px;
+  box-shadow:
+    0 5px 0 #08152E,
+    0 10px 20px rgba(4, 10, 26, 0.45),
+    inset 0 2px 0 rgba(135, 195, 255, 0.35);
+}
+
+.cr-panel-lg,
+.game-card-lg {
+  background: linear-gradient(180deg, #214B91 0%, #143063 100%);
+  color: #FFFFFF;
+  border: 3px solid #08152E;
+  border-radius: 24px;
+  box-shadow:
+    0 7px 0 #08152E,
+    0 14px 28px rgba(4, 10, 26, 0.55),
+    inset 0 2px 0 rgba(145, 205, 255, 0.4);
+}
+
+.cr-well,
+.game-card-inset {
+  background-color: #0D2047;
+  color: #E2EEFF;
+  border: 2.5px solid #07132B;
+  border-radius: 14px;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.45);
+}
+
+.cr-parchment {
+  background: linear-gradient(180deg, #FFFBF0 0%, #EFE6D1 100%);
+  color: #132342;
+  border: 3px solid #0D1E40;
+  border-radius: 20px;
+  box-shadow:
+    0 6px 0 #091630,
+    inset 0 2px 0 #FFFFFF;
+}
+
+.cr-ribbon {
+  background: linear-gradient(180deg, #1A3C78 0%, #102652 100%);
+  border: 3px solid #07132B;
+  box-shadow:
+    0 4px 0 #07132B,
+    inset 0 2px 0 rgba(135, 195, 255, 0.32);
+}
+
+.cr-input {
+  background-color: #0B1B3B;
+  border: 2.5px solid #2A5298;
+  border-radius: 14px;
+  color: #FFFFFF;
+  box-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.4);
+  transition: border-color 120ms ease;
+}
+.cr-input:focus {
+  border-color: #FFC82C;
+  outline: none;
+}
+
+/* Clash Royale Glossy 3D Arcade Buttons */
+.cr-btn-gold,
+.game-btn-primary,
+.cr-btn-blue,
+.game-btn-secondary,
+.cr-btn-green,
+.cr-btn-red,
+.cr-btn-purple,
+.cr-btn-slate {
+  position: relative;
+  overflow: hidden;
+  font-family: "Lilita One", Impact, "Arial Black", sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-radius: 15px;
+  transition: transform 75ms ease, box-shadow 75ms ease, filter 120ms ease;
+}
+
+.cr-btn-gold::before,
+.game-btn-primary::before,
+.cr-btn-blue::before,
+.game-btn-secondary::before,
+.cr-btn-green::before,
+.cr-btn-red::before,
+.cr-btn-purple::before,
+.cr-btn-slate::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 4px;
+  right: 4px;
+  height: 46%;
+  border-radius: 10px 10px 6px 6px;
+  background: rgba(255, 255, 255, 0.24);
+  pointer-events: none;
+}
+
+/* Gold Battle / Primary CTA */
+.cr-btn-gold,
+.game-btn-primary {
+  background: linear-gradient(180deg, #FFE259 0%, #FFB703 55%, #F48C06 100%);
+  color: #FFFFFF;
+  border: 3px solid #261200;
+  box-shadow:
+    0 6px 0 #9E4B00,
+    inset 0 2px 0 rgba(255, 255, 255, 0.65);
+  -webkit-text-stroke: 2.8px #4A1F00;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #4A1F00;
+}
+.cr-btn-gold:hover:not(:disabled),
+.game-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.cr-btn-gold:active:not(:disabled),
+.game-btn-primary:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 2px 0 #9E4B00,
+    inset 0 2px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* Royal Sky Blue Button */
+.cr-btn-blue,
+.game-btn-secondary {
+  background: linear-gradient(180deg, #5CB8FF 0%, #2785FF 55%, #135ED1 100%);
+  color: #FFFFFF;
+  border: 3px solid #091B3A;
+  box-shadow:
+    0 5px 0 #0B3A8A,
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  -webkit-text-stroke: 2.2px #09152E;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #061024;
+}
+.cr-btn-blue:hover:not(:disabled),
+.game-btn-secondary:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+.cr-btn-blue:active:not(:disabled),
+.game-btn-secondary:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #0B3A8A,
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Emerald Green Confirm / Buy / Ready Button */
+.cr-btn-green {
+  background: linear-gradient(180deg, #7DF249 0%, #42C41F 55%, #299E10 100%);
+  color: #FFFFFF;
+  border: 3px solid #0B2605;
+  box-shadow:
+    0 5px 0 #196307,
+    inset 0 2px 0 rgba(255, 255, 255, 0.5);
+  -webkit-text-stroke: 2.4px #0B2605;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #0B2605;
+}
+.cr-btn-green:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.cr-btn-green:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #196307,
+    inset 0 2px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Crimson Red Leave / Pass / Danger Button */
+.cr-btn-red {
+  background: linear-gradient(180deg, #FF7070 0%, #EA3333 55%, #C41919 100%);
+  color: #FFFFFF;
+  border: 3px solid #2E0707;
+  box-shadow:
+    0 5px 0 #7D0F0F,
+    inset 0 2px 0 rgba(255, 255, 255, 0.42);
+  -webkit-text-stroke: 2.2px #2E0707;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #2E0707;
+}
+.cr-btn-red:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+.cr-btn-red:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #7D0F0F,
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Royal Elixir Purple Join / Auction / Special Button */
+.cr-btn-purple {
+  background: linear-gradient(180deg, #C77DFF 0%, #9A42F5 55%, #7421CC 100%);
+  color: #FFFFFF;
+  border: 3px solid #1E073B;
+  box-shadow:
+    0 5px 0 #4B1091,
+    inset 0 2px 0 rgba(255, 255, 255, 0.42);
+  -webkit-text-stroke: 2.2px #1E073B;
+  paint-order: stroke fill;
+  text-shadow: 0 2px 0 #1E073B;
+}
+.cr-btn-purple:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+.cr-btn-purple:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #4B1091,
+    inset 0 2px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Steel Navy Utility Button */
+.cr-btn-slate {
+  background: linear-gradient(180deg, #38568C 0%, #243B69 55%, #1A2D54 100%);
+  color: #DBEAFE;
+  border: 3px solid #08152E;
+  box-shadow:
+    0 4px 0 #0B1936,
+    inset 0 2px 0 rgba(145, 195, 255, 0.25);
+  -webkit-text-stroke: 1.8px #071226;
+  paint-order: stroke fill;
+  text-shadow: 0 1.5px 0 #071226;
+}
+.cr-btn-slate:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+.cr-btn-slate:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #0B1936;
+}
+
+/* Uniform Disabled State */
+.cr-btn-gold:disabled,
+.game-btn-primary:disabled,
+.cr-btn-blue:disabled,
+.game-btn-secondary:disabled,
+.cr-btn-green:disabled,
+.cr-btn-red:disabled,
+.cr-btn-purple:disabled,
+.cr-btn-slate:disabled {
+  background: linear-gradient(180deg, #546685 0%, #3E4D69 100%);
+  border-color: #1B2438;
+  color: #CBD5E1;
+  box-shadow: 0 4px 0 #263147;
+  -webkit-text-stroke: 1.5px #1E293B;
+  text-shadow: none;
+  opacity: 0.72;
+  cursor: not-allowed;
+  filter: none;
+  transform: none;
+}
+
+/* Round Circular Arcade Button modifier */
+.cr-btn-round {
+  border-radius: 9999px !important;
+}
+  .cr-btn-round::before {
+    top: 4px;
+    left: 14%;
+    right: 14%;
+    height: 40%;
+    border-radius: 9999px;
+  }
+}
+
+@keyframes cardPopFlip {
+  0% {
+    opacity: 0;
+    transform: perspective(900px) scale(0.55) rotateY(75deg);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(900px) scale(1.04) rotateY(-6deg);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(900px) scale(1) rotateY(0deg);
+  }
+}
+
+.animate-card-reveal {
+  animation: cardPopFlip 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes cashFloatUp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, -2px) scale(1.1);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -8px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -18px) scale(0.95);
+  }
+}
+
+@keyframes cashFloatDown {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -4px) scale(0.75);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 2px) scale(1.1);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, 8px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 16px) scale(0.95);
+  }
+}
+
+@keyframes transferBannerIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.88);
+  }
+  15% {
+    opacity: 1;
+    transform: translateY(0) scale(1.03);
+  }
+  28% {
+    transform: translateY(0) scale(1);
+  }
+  82% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.94);
+  }
+}
+
+@keyframes coinFlyAcross {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px) scale(0.75);
+  }
+  25% {
+    opacity: 1;
+    transform: translateX(-4px) scale(1.1);
+  }
+  75% {
+    opacity: 1;
+    transform: translateX(10px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(22px) scale(0.75);
+  }
+}
+
+.animate-cash-gain {
+  animation: cashFloatUp 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-cash-loss {
+  animation: cashFloatDown 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-transfer-banner {
+  animation: transferBannerIn 2.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.animate-coin-fly {
+  animation: coinFlyAcross 0.9s ease-in-out infinite;
+}
+
+@keyframes splashProgress {
+  0% {
+    width: 8%;
+  }
+  60% {
+    width: 78%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.animate-splash-progress {
+  animation: splashProgress 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
